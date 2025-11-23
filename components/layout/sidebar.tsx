@@ -12,6 +12,7 @@ import {
   Settings,
   Apple,
   Target,
+  BarChart, // added
 } from "lucide-react";
 
 const navItems = [
@@ -19,6 +20,11 @@ const navItems = [
     href: "/dashboard",
     label: "Dashboard",
     icon: LayoutDashboard,
+  },
+  {
+    href: "/progresschart", // added progress link
+    label: "Progress",
+    icon: BarChart,
   },
   {
     href: "/workouts",

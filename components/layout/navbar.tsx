@@ -118,6 +118,7 @@ function MobileNav() {
   
   const navItems = [
     { href: "/dashboard", label: "Dashboard", icon: "📊" },
+    { href: "/progresschart", label: "Progress", icon: "📈" },
     { href: "/workouts", label: "Workouts", icon: "💪" },
     { href: "/workouts/log", label: "Log Workout", icon: "✏️" },
     { href: "/workouts/history", label: "History", icon: "📋" },
