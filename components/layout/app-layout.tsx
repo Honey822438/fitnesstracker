@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useAuthStore } from "@/lib/store/auth-store";
 import { Navbar } from "./navbar";
 import { Sidebar } from "./sidebar";
+import DailyQuotePopup from "@/components/dashboard/daily-quote-popup";
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -21,6 +22,9 @@ export function AppLayout({ children }: AppLayoutProps) {
       <Navbar />
       <div className="flex">
         {showSidebar && <Sidebar />}
+        {/* Render daily quote popup for authenticated users (shows once/day) */}
+        {showSidebar && <DailyQuotePopup />}
+
         <main
           className={cn(
             "flex-1 min-h-[calc(100vh-4rem)]",
