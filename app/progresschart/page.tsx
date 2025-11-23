@@ -7,7 +7,6 @@ type DayRow = { date: string; workoutsCompleted: number; calories: number };
 type Summary = { data: DayRow[]; fallback?: boolean; error?: string };
 
 export default function ProgressChartPage() {
-  // use client-safe hook instead of accessing searchParams prop directly
   const searchParams = useSearchParams();
   const userId = searchParams?.get("userId") ?? "1";
 
@@ -149,6 +148,7 @@ export default function ProgressChartPage() {
                       y={innerHeight + 16}
                       fontSize={10}
                       fill="#6b7280"
+                      textAnchor="middle"
                     >
                       {d.date.slice(5)}
                     </text>
@@ -160,12 +160,7 @@ export default function ProgressChartPage() {
               <text x={-32} y={-4} fontSize={11} fill="#374151">
                 Workouts
               </text>
-              <text
-                x={-36}
-                y={innerHeight + 4}
-                fontSize={10}
-                fill="#6b7280"
-              >
+              <text x={-36} y={innerHeight + 4} fontSize={10} fill="#6b7280">
                 0
               </text>
             </g>
@@ -184,7 +179,14 @@ export default function ProgressChartPage() {
             <div className="flex items-center gap-4">
               {/* donut */}
               <svg width={140} height={140} viewBox="0 0 42 42" className="flex-none">
-                <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#f3f4f6" strokeWidth="7" />
+                <circle
+                  cx="21"
+                  cy="21"
+                  r="15.91549430918954"
+                  fill="transparent"
+                  stroke="#f3f4f6"
+                  strokeWidth="7"
+                />
                 <circle
                   cx="21"
                   cy="21"
@@ -192,17 +194,13 @@ export default function ProgressChartPage() {
                   fill="transparent"
                   stroke="#60a5fa"
                   strokeWidth="7"
-                  strokeDasharray={`${(workoutScore / donutTotal) * 100} ${100 - (workoutScore / donutTotal) * 100}`}
+                  strokeDasharray={`${(workoutScore / donutTotal) * 100} ${100 -
+                    (workoutScore / donutTotal) * 100}`}
                   strokeDashoffset="25"
                   strokeLinecap="round"
                   transform="rotate(-90 21 21)"
                 />
-                <circle
-                  cx="21"
-                  cy="21"
-                  r="11.91549430918954"
-                  fill="#fff"
-                />
+                <circle cx="21" cy="21" r="11.91549430918954" fill="#fff" />
               </svg>
 
               <div>
