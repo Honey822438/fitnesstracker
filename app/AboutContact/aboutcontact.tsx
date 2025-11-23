@@ -1,8 +1,39 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 
 export default function AboutContactPage() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<null | "idle" | "sending" | "success" | "error">(
+    "idle"
+  );
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+      if (res.ok) {
+        setStatus("success");
+        setName("");
+        setEmail("");
+        setMessage("");
+      } else {
+        setStatus("error");
+      }
+    } catch (err) {
+      console.error(err);
+      setStatus("error");
+    }
+    setTimeout(() => setStatus("idle"), 3000);
+  }
+
   return (
     <>
       <section className="border-t border-muted/30 bg-surface">
@@ -45,30 +76,66 @@ export default function AboutContactPage() {
               </p>
 
               <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
-                <li><strong>Email:</strong> hello@fitness.example</li>
-                <li><strong>Phone:</strong> +1 (555) 123-4567</li>
-                <li><strong>Address:</strong> 123 Fitness Ave, Wellness City</li>
+                <li>
+                  <strong>Email:</strong> hello@fitness.example
+                </li>
+                <li>
+                  <strong>Phone:</strong> +1 (555) 123-4567
+                </li>
+                <li>
+                  <strong>Address:</strong> 123 Fitness Ave, Wellness City
+                </li>
               </ul>
             </div>
 
             <div>
-              <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+              <form className="space-y-4" onSubmit={handleSubmit}>
                 <div>
                   <label className="block text-sm font-medium">Name</label>
-                  <input className="mt-1 block w-full rounded-md border p-2" placeholder="Your name" />
+                  <input
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="mt-1 block w-full rounded-md border p-2"
+                    placeholder="Your name"
+                    required
+                  />
                 </div>
                 <div>
                   <label className="block text-sm font-medium">Email</label>
-                  <input className="mt-1 block w-full rounded-md border p-2" placeholder="you@example.com" />
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="mt-1 block w-full rounded-md border p-2"
+                    placeholder="you@example.com"
+                    required
+                  />
                 </div>
                 <div>
                   <label className="block text-sm font-medium">Message</label>
-                  <textarea className="mt-1 block w-full rounded-md border p-2" rows={4} placeholder="How can we help?" />
+                  <textarea
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    className="mt-1 block w-full rounded-md border p-2"
+                    rows={4}
+                    placeholder="How can we help?"
+                    required
+                  />
                 </div>
                 <div>
-                  <button type="submit" className="inline-flex items-center px-4 py-2 bg-primary text-white rounded-md">
-                    Send message
+                  <button
+                    type="submit"
+                    disabled={status === "sending"}
+                    className="inline-flex items-center px-4 py-2 bg-primary text-white rounded-md disabled:opacity-60"
+                  >
+                    {status === "sending" ? "Sending..." : "Send message"}
                   </button>
+                  {status === "success" && (
+                    <span className="ml-3 text-sm text-green-500">Sent!</span>
+                  )}
+                  {status === "error" && (
+                    <span className="ml-3 text-sm text-destructive">Error. Try again.</span>
+                  )}
                 </div>
               </form>
             </div>
