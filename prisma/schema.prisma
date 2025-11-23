@@ -1,5 +1,5 @@
 datasource db {
-  provider = "sqlite" // use "postgresql" in production and set DATABASE_URL accordingly
+  provider = "sqlite" // change to "postgresql" for production
   url      = env("DATABASE_URL")
 }
 
@@ -12,6 +12,10 @@ model User {
   email     String   @unique
   name      String?
   createdAt DateTime @default(now())
+
+  workouts    Workout[]
+  workoutLogs WorkoutLog[]
+  meals       Meal[]
 }
 
 model ContactMessage {
@@ -20,4 +24,65 @@ model ContactMessage {
   email     String
   message   String
   createdAt DateTime @default(now())
+}
+
+/*
+  Workout model: saved workout templates belonging to a user.
+  Exercise model: simple inline model for exercises in a workout.
+  WorkoutLog: occurrence of a workout performed by a user (references Workout).
+  Meal: meal record (breakfast/lunch/etc.) for a user.
+  MealEntry: individual food items inside a Meal (optional).
+*/
+
+model Workout {
+  id          Int        @id @default(autoincrement())
+  user        User       @relation(fields: [userId], references: [id])
+  userId      Int
+  title       String
+  description String?
+  createdAt   DateTime   @default(now())
+  exercises   Exercise[]
+  logs        WorkoutLog[]
+}
+
+model Exercise {
+  id         Int     @id @default(autoincrement())
+  workout    Workout @relation(fields: [workoutId], references: [id])
+  workoutId  Int
+  name       String
+  sets       Int?
+  reps       Int?
+  restSec    Int?
+  order      Int?    // position in workout
+}
+
+model WorkoutLog {
+  id         Int      @id @default(autoincrement())
+  user       User     @relation(fields: [userId], references: [id])
+  userId     Int
+  workout    Workout? @relation(fields: [workoutId], references: [id])
+  workoutId  Int?
+  performedAt DateTime @default(now())
+  durationMin Int?
+  notes      String?
+}
+
+model Meal {
+  id        Int         @id @default(autoincrement())
+  user      User        @relation(fields: [userId], references: [id])
+  userId    Int
+  name      String
+  date      DateTime    @default(now())
+  calories  Int?
+  entries   MealEntry[]
+  createdAt DateTime    @default(now())
+}
+
+model MealEntry {
+  id      Int    @id @default(autoincrement())
+  meal    Meal   @relation(fields: [mealId], references: [id])
+  mealId  Int
+  name    String
+  calories Int?
+  quantity Int?
 }
