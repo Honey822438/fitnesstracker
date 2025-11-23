@@ -13,13 +13,14 @@ import { TestimonialsSection } from "@/components/landing/testimonials-section";
 import { CTASection } from "@/components/landing/cta-section";
 import { Footer } from "@/components/landing/footer";
 import InteractiveSelector from "@/components/ui/interactive-selector";
+import AboutContactPage from "@/app/AboutContact/aboutcontact";
 
 export default function Home() {
   const router = useRouter();
   const { isAuthenticated } = useAuthStore();
 
   useEffect(() => {
-    if (isAuthenticated) {
+    if (typeof window !== "undefined" && isAuthenticated) {
       router.push("/dashboard");
     }
   }, [isAuthenticated, router]);
@@ -39,6 +40,7 @@ export default function Home() {
       <MemberFeatures />
       <TestimonialsSection />
       <CTASection />
+      <AboutContactPage />
       <Footer />
     </div>
   );
